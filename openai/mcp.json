@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "mentionbird": {
+      "type": "streamable-http",
+      "url": "https://mcp.mentionbird.ai/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.mentionbird.ai/oauth/authorize/",
+            "tokenUrl": "https://app.mentionbird.ai/oauth/token/",
+            "client": { "mode": "cimd" }
+          }
+        }
+      }
+    }
+  }
+}
