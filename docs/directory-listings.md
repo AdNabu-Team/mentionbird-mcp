@@ -8,6 +8,7 @@ This repository is the public listing for the hosted MentionBird MCP server (`ht
 | Cursor Marketplace | [`.cursor-plugin/plugin.json`](../.cursor-plugin/plugin.json), [`mcp.json`](../mcp.json) | Ready to submit at [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish). |
 | Gemini CLI extensions | [`gemini-extension.json`](../gemini-extension.json) | Install with `gemini extensions install` of this repository. |
 | Claude Code | [`plugins/mentionbird/.claude-plugin/plugin.json`](../plugins/mentionbird/.claude-plugin/plugin.json), [`plugins/mentionbird/.mcp.json`](../plugins/mentionbird/.mcp.json), [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | Plugin plus marketplace catalog. |
+| ChatGPT and Codex (OpenAI plugin directory) | [`openai/plugin.json`](../openai/plugin.json), [`openai/mcp.json`](../openai/mcp.json); build the upload with `python3 scripts/build_openai_package.py` | Package ready. Submitted through [platform.openai.com/plugins](https://platform.openai.com/plugins) from the MentionBird OpenAI organization. The skills are the Claude plugin's, copied at build time with two wording changes (see the script's docstring). |
 | Docker MCP Registry | Draft below | Ready to copy into a fork of [docker/mcp-registry](https://github.com/docker/mcp-registry). No pull request has been opened. |
 
 ## Docker MCP Registry

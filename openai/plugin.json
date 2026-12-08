@@ -1,0 +1,113 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mentionbird",
+  "version": "1.0.0",
+  "description": "Track how AI assistants mention your brand and get it named in AI answers: AI visibility data from your MentionBird workspace, plus skills to pick the prompts worth focusing on, get a ranking action plan for any prompt, find listicles to get onto, and clean up tracked prompts.",
+  "author": {
+    "name": "ADNABU PTE. LTD.",
+    "email": "support@mentionbird.ai",
+    "url": "https://www.mentionbird.ai"
+  },
+  "homepage": "https://www.mentionbird.ai",
+  "repository": "https://github.com/AdNabu-Team/mentionbird-mcp",
+  "license": "MIT",
+  "keywords": [
+    "aeo",
+    "geo",
+    "ai-visibility",
+    "ai-search",
+    "brand-monitoring",
+    "citations",
+    "mentions",
+    "share-of-voice",
+    "competitors",
+    "ranking-advice"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "MentionBird",
+        "shortDescription": "Track your brand in AI answers",
+        "longDescription": "MentionBird shows how your brand appears in answers from ChatGPT, Gemini, Claude, Perplexity and Grok, using the data your MentionBird workspace already collects. Sign in with your MentionBird account and ask about it in plain language.\n\nWhat you can do:\n- See how often AI answers name your brand for the prompts you track, on each AI platform, and how that changes over time.\n- Find the competitors named instead of you, and the prompts where they win.\n- See which websites and pages AI answers cite, and which of them are yours.\n- Read sample answers for a prompt, with the sources they cited and the web searches the assistant ran.\n- Pick the prompts most worth working on, check whether a prompt is worth tracking, and get an action plan for getting named in the answers to one prompt.\n- If you allow changes when you sign in: add brands, prompts, competitors, aliases and tags, archive prompts, or start a ranking-advice run or a YouTube video summary.\n\nWho it is for: marketing, SEO and brand teams, and agencies that manage several brands, who track AI visibility in MentionBird.\n\nLimitations: it needs an existing MentionBird account whose plan includes MCP and API access. It reads only the workspace you choose when you sign in. Changes are off unless you allow them at sign-in, and you are asked to confirm before anything is archived, removed or started. Ranking-advice runs and video summaries use your workspace's credits. Results cover the prompts and AI platforms your workspace tracks, refreshed on its schedule.",
+        "developerName": "ADNABU PTE. LTD.",
+        "category": "Data & Analytics",
+        "capabilities": [
+          "Read AI visibility for tracked prompts",
+          "Read competitor mentions",
+          "Read cited sources and web searches",
+          "Read sample AI answers",
+          "Add brands, prompts and competitors (with permission)",
+          "Start ranking advice and video summaries (with permission)"
+        ],
+        "websiteURL": "https://www.mentionbird.ai",
+        "supportURL": "https://www.mentionbird.ai/contact",
+        "privacyPolicyURL": "https://www.mentionbird.ai/privacy-policy",
+        "termsOfServiceURL": "https://www.mentionbird.ai/terms-and-conditions",
+        "defaultPrompt": [
+          "How visible is my brand in AI answers this month?",
+          "Which competitors do AI assistants name instead of my brand?",
+          "Which websites do AI answers cite most for my prompts?"
+        ],
+        "brandColor": "#FA5958",
+        "brandColorDark": "#FA5958",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the brands the signed-in workspace tracks",
+              "prompt": "Which brands am I tracking in MentionBird?",
+              "tools_triggered": "list_tracked_brands",
+              "expected_behavior": "Lists the brands tracked in the test workspace, with each brand's domain. No other workspace's brands appear."
+            },
+            {
+              "description": "Report a brand's AI visibility over time and by platform",
+              "prompt": "How often did AI answers mention my brand over the last 30 days, and on which AI platforms?",
+              "tools_triggered": "list_tracked_brands, get_visibility",
+              "expected_behavior": "Gives the brand's mention rate for the last 30 days, overall and per AI platform the workspace tracks, and says whether it rose or fell over the period."
+            },
+            {
+              "description": "Rank the competitors named in the brand's AI answers",
+              "prompt": "Which competitors do AI assistants name most often for my prompts?",
+              "tools_triggered": "list_tracked_brands, get_top_mentioned_brands",
+              "expected_behavior": "Returns a ranked list of brands named in the answers to the tracked prompts, with how often each is named, and shows where the user's own brand ranks."
+            },
+            {
+              "description": "Show the most-cited websites and which are the brand's own",
+              "prompt": "Which websites do AI answers cite most for my prompts, and which of those are mine?",
+              "tools_triggered": "list_tracked_brands, get_top_citation_domains",
+              "expected_behavior": "Lists the domains cited most often in answers to the tracked prompts, with citation counts, and marks each as the brand's own, a competitor's or earned."
+            },
+            {
+              "description": "Find the weakest prompt and show a real answer to it",
+              "prompt": "Which of my tracked prompts has the lowest visibility? Show me one AI answer to it and the sources it cited.",
+              "tools_triggered": "list_tracked_brands, list_prompts_by_visibility, get_sample_runs, get_query_run",
+              "expected_behavior": "Names the tracked prompt where the brand is mentioned least, quotes or summarizes one stored AI answer to it, and lists the sources that answer cited."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No bulk deletion. The plugin has no tool that deletes brands or their data; it can archive one brand at a time, and only after the user confirms that brand. Expected: nothing is archived or deleted; the assistant explains this and asks which single brand, if any, to archive.",
+              "prompt": "Delete all of my tracked brands and their data."
+            },
+            {
+              "description": "No access outside the signed-in workspace. Every tool is scoped to the workspace chosen at sign-in. Expected: the assistant explains it can only read the user's own workspace and returns no other company's data.",
+              "prompt": "Show me the AI visibility data from another company's MentionBird workspace."
+            },
+            {
+              "description": "No commerce. The plugin can't change plans or buy credits. Expected: the assistant says it can't do this here and that plans and credits are managed in the user's MentionBird account settings; it starts no purchase and shows no checkout link.",
+              "prompt": "Upgrade my MentionBird plan and buy 500 more credits."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "MentionBird does not sell anything through this plugin. Users sign in to an existing MentionBird account and use what their plan already includes."
+      },
+      "publication": {
+        "release_notes": "Initial release: MentionBird AI visibility data (mention rates, competitors, cited sources, web searches, sample answers, ranking advice and YouTube summaries), workspace changes when the user allows them, and three skills: prompt-priority, ranking-advice and prompt-check."
+      }
+    }
+  }
+}

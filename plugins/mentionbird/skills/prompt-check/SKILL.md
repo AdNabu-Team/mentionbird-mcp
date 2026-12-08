@@ -9,7 +9,7 @@ description: >
   duplicate prompts and rewrites them. Uses MentionBird data when the MentionBird connector is
   available; otherwise judges the wording.
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 # Prompt Check
@@ -137,8 +137,11 @@ After that:
 
 - **Measured mode:** offer to add the rewrites as tracked prompts with `add_prompts`. Call it
   only after an explicit yes. It needs a connection with write access, queues a crawl, and uses
-  prompt slots. The connector can't archive or delete prompts, so tell the user to archive the
-  weak, broken and duplicate ones in the MentionBird dashboard.
+  prompt slots. Then offer to archive the weak, broken and duplicate ones with
+  `archive_prompts`, using the `brand_prompt_id` tokens from `list_queries`. List exactly which
+  prompts it would archive and call it only after an explicit yes to that list. Archived prompts
+  stop running and can be brought back with `restore_prompts`. Without write access, tell the
+  user to archive them in the MentionBird dashboard.
 - **Good prompts where the user is losing:** mention that the `prompt-priority` skill ranks
   which to work on first, and the `ranking-advice` skill turns one into an action plan.
 - **Estimated mode only**, as the last line, once:
