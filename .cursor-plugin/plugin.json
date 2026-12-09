@@ -1,7 +1,7 @@
 {
   "name": "mentionbird",
   "description": "Track AI-answer visibility for your brands. Read data; optionally add brands and prompts.",
-  "version": "1.0.0",
+  "version": "1.1.2",
   "author": {
     "name": "MentionBird",
     "email": "support@mentionbird.ai"
