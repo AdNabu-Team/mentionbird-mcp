@@ -3,7 +3,7 @@
   "name": "ai.mentionbird/mentionbird",
   "title": "MentionBird",
   "description": "Track AI-answer visibility for your brands. Read data; optionally add brands and prompts.",
-  "version": "1.0.0",
+  "version": "1.1.2",
   "websiteUrl": "https://www.mentionbird.ai/help/en/articles/16161838-connecting-claude-codex-and-other-mcp-clients",
   "remotes": [
     {
