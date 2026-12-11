@@ -2,14 +2,16 @@
 
 This repository is the public listing for the hosted MentionBird MCP server (`https://mcp.mentionbird.ai/mcp`).
 
+Every manifest here that has a version field is at 1.1.2, and `python3 scripts/check_versions.py` checks that they agree. A directory keeps showing the version it was last given until it is republished, so the Status column records the version each listing shows, where this repository knows it.
+
 | Directory | Where it lives in this repo | Status |
 | --- | --- | --- |
-| Official MCP Registry (`ai.mentionbird/mentionbird`) | [`server.json`](../server.json) | Published. This file matches the manifest that was submitted, including `isRequired: false` on the optional `Authorization` header. The registry API omits that default when it serves the server. |
-| Cursor Marketplace | [`.cursor-plugin/plugin.json`](../.cursor-plugin/plugin.json), [`mcp.json`](../mcp.json) | Ready to submit at [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish). |
-| Gemini CLI extensions | [`gemini-extension.json`](../gemini-extension.json) | Install with `gemini extensions install` of this repository. |
-| Claude Code | [`plugins/mentionbird/.claude-plugin/plugin.json`](../plugins/mentionbird/.claude-plugin/plugin.json), [`plugins/mentionbird/.mcp.json`](../plugins/mentionbird/.mcp.json), [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | Plugin plus marketplace catalog. |
-| ChatGPT and Codex (OpenAI plugin directory) | [`openai/plugin.json`](../openai/plugin.json), [`openai/mcp.json`](../openai/mcp.json); build the upload with `python3 scripts/build_openai_package.py` | Package ready. Submitted through [platform.openai.com/plugins](https://platform.openai.com/plugins) from the MentionBird OpenAI organization. The skills are the Claude plugin's, copied at build time with two wording changes (see the script's docstring). |
-| Docker MCP Registry | Draft below | Ready to copy into a fork of [docker/mcp-registry](https://github.com/docker/mcp-registry). No pull request has been opened. |
+| Official MCP Registry (`ai.mentionbird/mentionbird`) | [`server.json`](../server.json) | Published at 1.0.0. `server.json` in this repo is 1.1.2 and hasn't been republished. Apart from the version it matches the manifest that was submitted, including `isRequired: false` on the optional `Authorization` header. The registry API omits that default when it serves the server. |
+| Cursor Marketplace | [`.cursor-plugin/plugin.json`](../.cursor-plugin/plugin.json), [`mcp.json`](../mcp.json) | Not submitted, so no version is listed. `.cursor-plugin/plugin.json` is 1.1.2, ready to submit at [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish). |
+| Gemini CLI extensions | [`gemini-extension.json`](../gemini-extension.json) | Not submitted to a directory. `gemini extensions install` of this repository installs the version in `gemini-extension.json` (1.1.2). |
+| Claude Code | [`plugins/mentionbird/.claude-plugin/plugin.json`](../plugins/mentionbird/.claude-plugin/plugin.json), [`plugins/mentionbird/.mcp.json`](../plugins/mentionbird/.mcp.json), [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | Plugin plus marketplace catalog, served from this repository: the plugin and its catalog entry are both 1.1.2. This repo doesn't record which version Claude's plugin directory shows. |
+| ChatGPT and Codex (OpenAI plugin directory) | [`openai/plugin.json`](../openai/plugin.json), [`openai/mcp.json`](../openai/mcp.json); build the upload with `python3 scripts/build_openai_package.py` | Package ready to build and submit through [platform.openai.com/plugins](https://platform.openai.com/plugins) from the MentionBird OpenAI organization. `openai/plugin.json` is 1.1.2, with release notes for that version. This repo doesn't record which version the OpenAI plugin directory shows. The skills are the Claude plugin's, copied at build time with two wording changes (see the script's docstring). |
+| Docker MCP Registry | Draft below | Not listed. Ready to copy into a fork of [docker/mcp-registry](https://github.com/docker/mcp-registry). No pull request has been opened. |
 
 ## Docker MCP Registry
 
