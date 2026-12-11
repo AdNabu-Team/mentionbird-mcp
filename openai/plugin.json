@@ -106,7 +106,7 @@
         "commerce_description": "MentionBird does not sell anything through this plugin. Users sign in to an existing MentionBird account and use what their plan already includes."
       },
       "publication": {
-        "release_notes": "Initial release: MentionBird AI visibility data (mention rates, competitors, cited sources, web searches, sample answers, ranking advice and YouTube summaries), workspace changes when the user allows them, and three skills: prompt-priority, ranking-advice and prompt-check."
+        "release_notes": "Version 1.1.2 aligns the plugin and marketplace package versions with no functional changes since 1.0.0. The plugin brings MentionBird AI visibility data (mention rates, competitors, cited sources, web searches, sample answers, ranking advice and video summaries), workspace changes when the user allows them, and three skills: prompt-priority, ranking-advice and prompt-check."
       }
     }
   }
