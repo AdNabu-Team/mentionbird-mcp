@@ -35,6 +35,17 @@ The skills send nothing anywhere themselves. When the connector is connected, th
 
 More starting questions, and the limits on changes a connection can make, are in [What you can ask through MCP](https://www.mentionbird.ai/help/en/articles/16161840-what-you-can-ask-through-mcp).
 
+## What the tools can do
+
+Most tools only read your MentionBird data. With write access, the server can also change your workspace the way the MentionBird dashboard does:
+
+- **Add and change:** track a brand; add prompts, competitors, aliases and owned domains; create, edit and apply prompt tags; change which AI platforms a prompt runs on; restore archived prompts; queue a brand's prompts to run now.
+- **Archive:** archive prompts or a tracked brand. They stop running, their history is kept, and they can be restored.
+- **Remove and delete permanently:** remove competitors, aliases and owned domains, and delete prompt tags. Removing a competitor also deletes its aliases and owned domains. These can't be undone.
+- **Spend credits:** starting a ranking-advice run or a YouTube video summary spends workspace credits, charged when it starts and refunded if it fails. Adding prompts, restoring archived prompts or a removed brand, adding AI platforms to prompts and running a brand now use your plan's daily prompt runs; on pay-as-you-go, each run is charged per platform.
+
+No tool sends email or messages, publishes anything, takes payment beyond your MentionBird credits, or changes who can access your workspace.
+
 ## Endpoint and auth
 
 | | |
@@ -43,7 +54,7 @@ More starting questions, and the limits on changes a connection can make, are in
 | Claude, Claude Code, Codex | OAuth. Sign in with your MentionBird login. Leave `Authorization` unset. |
 | Cursor and other clients | Bearer API key: `Authorization: Bearer <MENTIONBIRD_API_KEY>` |
 
-Create the key in the MentionBird app under **API & integrations → Manage access**. A read-only key can read. Tick **Allow this key to make changes** when the assistant should add brands or prompts. Adding prompts starts regular checking and uses plan capacity. The connection can add brands and prompts; editing and deleting stay in the app.
+Create the key in the MentionBird app under **API & integrations → Manage access**. A read-only key can read. Tick **Allow this key to make changes** when the assistant should change your workspace. Adding prompts starts regular checking and uses plan capacity.
 
 Set the key in your environment before starting a client that reads `${env:MENTIONBIRD_API_KEY}`:
 
