@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check version consistency
+        run: python3 scripts/check_versions.py
+
+      - name: Run unit tests
+        env:
+          # test_check_versions.py imports check_versions from scripts/
+          PYTHONPATH: scripts
+        run: python3 -m unittest scripts/test_check_versions.py
+
+      - name: Validate tracked JSON files
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            python3 -m json.tool "$file" >/dev/null
+          done < <(git ls-files -z '*.json')
+
+      - name: Build OpenAI package
+        run: python3 scripts/build_openai_package.py /tmp/mentionbird-openai.zip
