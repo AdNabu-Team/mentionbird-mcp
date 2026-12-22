@@ -46,6 +46,17 @@ Most tools only read your MentionBird data. With write access, the server can al
 
 No tool sends email or messages, publishes anything, takes payment beyond your MentionBird credits, or changes who can access your workspace.
 
+## Recommendation fields
+
+Being named in an answer isn't the same as being recommended. Four tools report both, with the recommendation fields next to the sentiment ones (`net_sentiment`, `sentiment_coverage_pct`): `get_visibility`, `get_top_mentioned_brands`, `get_prompt_brand_leaderboard` (the prompt leaderboard) and `list_prompts_by_visibility` (prompts by visibility). Each returns a pair:
+
+- `recommendation_rate_pct`: of the measured checks that named the brand, the share where the AI recommended it, as its pick or for some readers. A brand the answer only lists, compares or criticizes counts as mentioned, not recommended.
+- `recommendation_coverage_pct`: the share of checks naming the brand that were measured for recommendation. Checks from before recommendation tracking began weren't measured.
+
+`recommendation_rate_pct` is `null` when coverage is `0`. That means not measured yet, never "not recommended". Read the coverage before comparing rates across brands or prompts.
+
+`get_sample_runs` returns `mention_recommendation` beside `mention_sentiment` for each answer: `strong` (the AI's pick), `qualified` (recommended for some readers) or `none` (mentioned only). For a run from before recommendation tracking began, it reads `unknown`, never `null`. It is `null` only when the answer didn't name the brand.
+
 ## Endpoint and auth
 
 | | |
