@@ -19,8 +19,9 @@ Most tools only read your MentionBird data. With write access, the connector can
 - **Archive:** archive prompts or a tracked brand. They stop running, their history is kept, and they can be restored.
 - **Remove and delete permanently:** remove competitors, aliases and owned domains, and delete prompt tags. Removing a competitor also deletes its aliases and owned domains. These can't be undone.
 - **Spend credits:** starting a ranking-advice run or a YouTube video summary spends workspace credits, charged when it starts and refunded if it fails. Adding prompts, restoring archived prompts or a removed brand, adding AI platforms to prompts and running a brand now use your plan's daily prompt runs; on pay-as-you-go, each run is charged per platform.
+- **Alerts:** switch a brand's change alerts on or off, choose who gets them, and send a test alert. Alerts are emailed to members of your workspace and, if you set one, posted to your webhook.
 
-No tool sends email or messages, publishes anything, takes payment beyond your MentionBird credits, or changes who can access your workspace.
+No tool emails anyone outside your workspace, publishes anything, takes payment beyond your MentionBird credits, or changes who can access your workspace.
 
 A read-only API key can only read.
 

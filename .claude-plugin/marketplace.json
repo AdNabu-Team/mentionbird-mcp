@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "mentionbird",
-  "description": "Track how AI assistants mention your brand and get it named in AI answers: AI visibility data, plus skills to pick the prompts worth focusing on, get a ranking action plan for any prompt, find listicles to get onto, and clean up tracked prompts.",
+  "description": "AI visibility and AEO/GEO tracking for your brand. See how ChatGPT, Claude, Gemini, Perplexity and Grok mention you, which competitors they name and which sources they cite. Includes skills to pick the prompts worth working on, get an action plan for any prompt, find listicles to get onto, and clean up tracked prompts. Live data needs a paid MentionBird plan; the skills also work without one.",
   "owner": {
     "name": "MentionBird",
     "email": "support@mentionbird.ai",
@@ -11,8 +11,8 @@
     {
       "name": "mentionbird",
       "source": "./plugins/mentionbird",
-      "description": "Track how AI assistants mention your brand and get it named in AI answers: AI visibility data, plus skills to pick the prompts worth focusing on, get a ranking action plan for any prompt, find listicles to get onto, and clean up tracked prompts.",
-      "version": "1.1.3",
+      "description": "AI visibility and AEO/GEO tracking for your brand. See how ChatGPT, Claude, Gemini, Perplexity and Grok mention you, which competitors they name and which sources they cite. Includes skills to pick the prompts worth working on, get an action plan for any prompt, find listicles to get onto, and clean up tracked prompts. Live data needs a paid MentionBird plan; the skills also work without one.",
+      "version": "1.1.4",
       "author": {
         "name": "MentionBird",
         "email": "support@mentionbird.ai",
